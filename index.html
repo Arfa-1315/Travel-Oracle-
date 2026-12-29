@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Oracle — Yuora AI Voice Travel Guide</title>
+  <meta name="description" content="Meet Yuora, the multilingual AI voice guide of Travel Oracle. Explore More. Discover Deeper. Travel Smarter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#guide" data-nav="guide" aria-label="Travel Oracle — Yuora Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.8" opacity="0.35"/>
+            <path d="M18 6 L22.2 14.8 L31 18 L22.2 21.2 L18 30 L13.8 21.2 L5 18 L13.8 14.8 Z" fill="currentColor"/>
+            <circle cx="18" cy="18" r="3" fill="#FFFDF9"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Travel Oracle</span>
+          <span class="brand-sub" data-i18n="brandSub">Yuora · AI Voice Guide</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Travel Oracle sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="guide" id="tabBtn-guide" data-i18n="navGuide">Voice Guide</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="itinerary" id="tabBtn-itinerary" data-i18n="navItinerary">Itinerary</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="live" id="tabBtn-live" data-i18n="navLive">Live Info</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="community" id="tabBtn-community" data-i18n="navCommunity">Local Community</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="hi" type="button">हिं</button>
+          <button class="lang-btn" data-lang="te" type="button">తె</button>
+        </div>
+        <button class="status-pill" id="btnApiStatus" type="button" title="View live data connections">
+          <span class="dot"></span>
+          <span id="apiStatusLabel" data-i18n="statusReady">Live APIs Ready</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- TAB 1: VOICE GUIDE -->
+    <section class="tab-panel active" id="panel-guide" role="tabpanel" aria-labelledby="tabBtn-guide">
+      <div class="guide-grid">
+        <!-- Left Primary Column: Yuora Sanctuary + Conversation -->
+        <div class="guide-main">
+          <div class="sanctuary-hero">
+            <img class="sanctuary-bg" src="assets/hero-palace.jpg" alt="Golden hour view over an Indian sandstone palace courtyard with misty hills" />
+            <div class="sanctuary-overlay"></div>
+            <div class="sanctuary-content">
+              <div class="orb-wrap">
+                <button class="yuora-orb" id="yuoraOrb" type="button" data-state="idle" aria-label="Talk to Yuora or interrupt speech">
+                  <span class="orb-ring ring-1"></span>
+                  <span class="orb-ring ring-2"></span>
+                  <span class="orb-core">
+                    <span class="orb-waves" aria-hidden="true">
+                      <i></i><i></i><i></i><i></i><i></i>
+                    </span>
+                  </span>
+                </button>
+                <div class="orb-meta">
+                  <div class="orb-kicker" data-i18n="meetYuora">MEET YUORA · TRAVEL ORACLE</div>
+                  <h1 class="orb-title" id="orbStatusTitle" data-i18n="stateIdle">Tap the orb to speak</h1>
+                  <p class="orb-motto">“Explore More. Discover Deeper. Travel Smarter.”</p>
+                </div>
+              </div>
+
+              <div class="voice-controls">
+                <button class="vc-btn" id="btnAutoSpeak" type="button" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  <span data-i18n="autoSpeakOn">Voice Reply: On</span>
+                </button>
+                <button class="vc-btn" id="btnStopSpeak" type="button" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  <span data-i18n="interrupt">Interrupt</span>
+                </button>
+                <button class="vc-btn vc-ghost" id="btnResetTrip" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span data-i18n="newTrip">New Trip</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-notice" id="voiceNotice" role="status" hidden></div>
+          <div class="upgrade-toast" id="upgradeToast" role="status" hidden></div>
+
+          <div class="chat-card">
+            <div class="chat-stream" id="chatStream" aria-live="polite" aria-label="Conversation with Yuora"></div>
+
+            <div class="quick-chips" id="quickChips" aria-label="Suggested replies"></div>
+
+            <form class="composer" id="chatForm" autocomplete="off">
+              <div class="composer-input-wrap">
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Speak or type your answer to Yuora..."
+                  aria-label="Message to Yuora"
+                />
+                <div class="suggest-dropdown" id="suggestDropdown" hidden></div>
+              </div>
+              <button class="mic-btn" id="btnMic" type="button" aria-label="Start voice input" title="Speak to Yuora">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </button>
+              <button class="send-btn" type="submit" id="btnSend" aria-label="Send message">
+                <span data-i18n="send">Send</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Companion Rail: 7-Step Journey Brief -->
+        <aside class="journey-rail" aria-label="Your Journey Brief">
+          <div class="passport-card">
+            <div class="passport-head">
+              <div>
+                <div class="eyebrow" data-i18n="journeyBrief">YOUR JOURNEY BRIEF</div>
+                <h2 class="passport-title" id="briefDestHeading" data-i18n="briefEmptyTitle">Ready to plan</h2>
+              </div>
+              <span class="progress-badge" id="progressBadge">0 / 7</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+
+            <ul class="slot-list" id="slotList"></ul>
+
+            <div class="date-quick-bar" aria-label="Trip start and end dates">
+              <div class="date-quick-title">Trip Dates (Events · Crowd · Safety)</div>
+              <div class="date-quick-grid">
+                <label><span>Start</span><input type="date" id="briefStartDate" /></label>
+                <label><span>End</span><input type="date" id="briefEndDate" /></label>
+              </div>
+              <button class="btn-secondary date-apply-btn" id="btnApplyBriefDates" type="button">Update Date Insights</button>
+            </div>
+
+            <div class="passport-cta-row">
+              <button class="btn-primary" id="btnOpenItinerary" type="button" disabled data-i18n="viewItinerary">View Personalized Itinerary</button>
+              <button class="btn-secondary" id="btnEditBrief" type="button" data-i18n="editDetails">Edit Trip Details</button>
+            </div>
+            <p class="honesty-footnote" data-i18n="noBookingFootnote">
+              Yuora never books tickets, hotels, or transport without a confirmed booking integration.
+            </p>
+          </div>
+
+          <div class="mini-card">
+            <div class="eyebrow" data-i18n="voiceTipsTitle">VOICE & LANGUAGE TIPS</div>
+            <ul class="tip-list">
+              <li data-i18n="tip1">Say <strong>“Switch to Hindi”</strong> or <strong>“Telugu lo cheppu”</strong> anytime.</li>
+              <li data-i18n="tip2">Tap the glowing orb while Yuora speaks to <strong>interrupt naturally</strong>.</li>
+              <li data-i18n="tip3">Share multiple details at once — Yuora will skip what you already told her.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Featured Destinations Shelf -->
+      <section class="featured-section" aria-label="Curated cultural destinations">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="curatedEyebrow">CURATED CULTURES & HIDDEN GEMS</div>
+            <h2 class="section-title" data-i18n="featuredTitle">Popular starting points</h2>
+          </div>
+          <p class="section-note" data-i18n="featuredNote">Pick any place — or tell Yuora any destination worldwide.</p>
+        </div>
+        <div class="dest-grid" id="featuredGrid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: ITINERARY -->
+    <section class="tab-panel" id="panel-itinerary" role="tabpanel" aria-labelledby="tabBtn-itinerary">
+      <div id="itineraryRoot">
+        <div class="empty-state">
+          <img src="assets/hidden-backwaters.jpg" alt="Wooden boat drifting across misty emerald backwaters at sunrise" />
+          <div class="empty-copy">
+            <div class="eyebrow" data-i18n="navItinerary">Itinerary</div>
+            <h2 data-i18n="itinEmptyTitle">Tell Yuora where you'd like to go</h2>
+            <p data-i18n="itinEmptyDesc">As soon as you share a destination in Voice Guide, Yuora builds a personalized day-wise plan with hidden gems, local cuisine, cultural activities, and honest budget estimates.</p>
+            <button class="btn-primary" type="button" data-go-tab="guide" data-i18n="startWithYuora">Start with Yuora</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE INFO -->
+    <section class="tab-panel" id="panel-live" role="tabpanel" aria-labelledby="tabBtn-live">
+      <div id="liveRoot">
+        <div class="empty-state">
+          <img src="assets/hero-palace.jpg" alt="Sunlit heritage courtyard overlooking misty hills" />
+          <div class="empty-copy">
+            <div class="eyebrow" data-i18n="navLive">Live Info</div>
+            <h2 data-i18n="liveEmptyTitle">No destination selected yet</h2>
+            <p data-i18n="liveEmptyDesc">Pick a destination with Yuora to pull real-time weather, route distance, and transparent status checks for events, traffic, hours, and availability.</p>
+            <button class="btn-primary" type="button" data-go-tab="guide" data-i18n="startWithYuora">Start with Yuora</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOCAL COMMUNITY -->
+    <section class="tab-panel" id="panel-community" role="tabpanel" aria-labelledby="tabBtn-community">
+      <div id="communityRoot">
+        <div class="community-hero">
+          <img src="assets/artisan-craft.jpg" alt="Artisan hands block-printing traditional natural-dye motifs on cotton cloth" />
+          <div class="community-hero-overlay"></div>
+          <div class="community-hero-copy">
+            <div class="eyebrow light" data-i18n="commEyebrow">TRAVEL WITH PURPOSE</div>
+            <h2 data-i18n="commHeroTitle">Support local artisans, weavers & small businesses</h2>
+            <p data-i18n="commHeroDesc">Select a destination with Yuora to discover traditional handicraft guilds, cultural workshops, independent artists, and neighborhood markets — with stories explaining why each is worth visiting.</p>
+            <button class="btn-primary" type="button" data-go-tab="guide" data-i18n="startWithYuora">Start with Yuora</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand"><strong>Travel Oracle</strong> · Yuora</span>
+      <span class="footer-motto">“Explore More. Discover Deeper. Travel Smarter.”</span>
+      <span class="footer-note" data-i18n="footerHonesty">Live weather & routes via Open-Meteo / OSRM · No fake live prices, traffic, or bookings</span>
+    </div>
+  </footer>
+
+  <!-- Edit Journey Brief Modal -->
+  <div class="modal-backdrop" id="editModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-head">
+        <h3 id="editModalTitle" data-i18n="editDetails">Edit Trip Details</h3>
+        <button class="icon-close" type="button" data-close-modal="editModal" aria-label="Close">×</button>
+      </div>
+      <form id="editBriefForm" class="modal-form">
+        <label><span data-i18n="slotDestination">Destination</span><input name="destination" type="text" placeholder="e.g., Jaipur, Araku Valley, Kyoto" /></label>
+        <label><span data-i18n="slotOrigin">Starting Location</span><input name="origin" type="text" placeholder="e.g., Hyderabad, Delhi" /></label>
+        <div class="form-row-2">
+          <label><span>Start Date</span><input name="start_date" type="date" /></label>
+          <label><span>End Date</span><input name="end_date" type="date" /></label>
+        </div>
+        <div class="form-row-2">
+          <label><span data-i18n="slotDates">Travel Dates / Duration</span><input name="dates" type="text" placeholder="e.g., February (3 days)" /></label>
+          <label><span data-i18n="slotTravellers">Travellers</span><input name="travellers" type="text" placeholder="e.g., Couple (2)" /></label>
+        </div>
+        <div class="form-row-2">
+          <label><span data-i18n="slotBudget">Budget</span>
+            <select name="budget_tier">
+              <option value="budget">Budget-friendly</option>
+              <option value="moderate">Moderate</option>
+              <option value="comfort">Comfortable / Premium</option>
+            </select>
+          </label>
+          <label><span data-i18n="slotStyle">Travel Style</span>
+            <select name="style">
+              <option value="Relaxed & slow">Relaxed &amp; slow</option>
+              <option value="Balanced">Balanced</option>
+              <option value="Active exploration">Active exploration</option>
+              <option value="Family-friendly">Family-friendly</option>
+            </select>
+          </label>
+        </div>
+        <label><span data-i18n="slotInterests">Cultural Interests</span><input name="interests" type="text" placeholder="e.g., Heritage, local food, handicrafts" /></label>
+        <div class="modal-actions">
+          <button class="btn-secondary" type="button" data-close-modal="editModal" data-i18n="cancel">Cancel</button>
+          <button class="btn-primary" type="submit" data-i18n="saveUpdate">Save &amp; Update Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- API Status Modal -->
+  <div class="modal-backdrop" id="statusModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+      <div class="modal-head">
+        <h3 id="statusModalTitle" data-i18n="apiModalTitle">Live Connections &amp; Transparency</h3>
+        <button class="icon-close" type="button" data-close-modal="statusModal" aria-label="Close">×</button>
+      </div>
+      <div id="apiStatusBody" class="api-status-body">Loading...</div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=13"></script>
+  <script src="js/voice.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
+</body>
+</html>

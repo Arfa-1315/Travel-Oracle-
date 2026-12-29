@@ -1,0 +1,40 @@
+# =========================================
+# Environment Variables & Secrets (NEVER commit!)
+# =========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets.*
+credentials.*
+
+# =========================================
+# Python Cache & Virtual Environments
+# =========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# =========================================
+# Logs, Archives & Temporary Files
+# =========================================
+*.log
+*.zip
+*.tar.gz
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================================
+# Editor & IDE Folders
+# =========================================
+.vscode/
+.idea/
